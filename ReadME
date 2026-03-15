@@ -1,0 +1,51 @@
+## Getting Started
+**Step 1 — Install dependencies**
+pip install -r requirements.txt
+**Step 2 — Generate the dataset**
+python python/data_generator.py
+**Step 3 — Open in Power BI Desktop**
+- Load data/sales_data.csv via Get Data
+- Apply the custom theme from powerbi/theme.json
+- Follow powerbi/Dashboard_Build_Guide.md for full setup instructions
+---
+## Dashboard Pages
+**Page 1 — Overview**
+KPI cards for Total Revenue, Total Orders, Average Order Value, and Profit Margin. Monthly revenue trend line chart and revenue distribution by region.
+**Page 2 — Products**
+Top 10 products ranked by revenue and profit margin breakdown by category.
+**Page 3 — Customers**
+Top 10 customers table with revenue, profit, and average order value. Includes conditional formatting with data bars.
+**Page 4 — Growth**
+Year-over-year revenue comparison broken down by product category.
+**Page 5 — Filters**
+Centralized slicer page for Year, Region, and Category. Slicers are synced across all report pages.
+---
+## DAX Measures
+Total Revenue     = SUM(sales_data[Revenue])
+Total Profit      = SUM(sales_data[Profit])
+Total Orders      = COUNT(sales_data[OrderID])
+Avg Order Value   = AVERAGE(sales_data[Revenue])
+Profit Margin %   = DIVIDE(SUM(sales_data[Profit]), SUM(sales_data[Revenue])) * 100
+---
+## SQL Queries
+The analysis_queries.sql file includes ten analytical queries:
+1. Overall KPIs — revenue, profit, orders, average order value
+2. Annual revenue by year
+3. Year-over-year revenue growth percentage
+4. Monthly revenue trend
+5. Revenue and share by region
+6. Revenue and profit margin by category
+7. Top 10 products by revenue
+8. Top 10 customers by revenue
+9. Discount impact on revenue and profit margin
+10. Best performing month (average across all years)
+---
+## Skills Demonstrated
+- Python (Pandas, NumPy) for data generation and transformation
+- SQL for KPI analysis and business reporting
+- Power BI for dashboard design, DAX measures, and data storytelling
+- Report layout, custom theming, and slicer synchronization
+---
+## Tech Stack
+Python 3 · SQL · Power BI Desktop
+---
